@@ -1,156 +1,267 @@
 # Full-Stack Task Tracker
 
-A modern, professional Task Tracker application built with React, Vite, Node.js, and Express.
+A full-stack Task Tracker application built with **React.js, Vite, Node.js, and Express.js** as part of the Junior Developer Code Test.
 
-## Project Overview
+The application allows users to create, view, complete, delete, and filter tasks through a React frontend connected to a RESTful API.
 
-A full-featured task management application that demonstrates junior-to-mid-level full-stack development skills, including:
+## 1. Project Overview
 
-- REST API design with proper HTTP methods and status codes
-- Input validation on both frontend and backend
-- React state management with Hooks
-- Frontend-backend communication via Fetch API
-- CORS configuration
-- Task filtering and counter functionality
-- Loading and error state handling
+This project demonstrates practical full-stack development skills, including:
 
-## Main Features
+- Building RESTful APIs using Node.js and Express.js
+- Developing responsive user interfaces with React.js
+- Integrating frontend and backend using the Fetch API
+- Implementing CRUD operations
+- Validating user input on both frontend and backend
+- Managing application state using React Hooks
+- Handling HTTP status codes and API errors
+- Implementing task filtering and remaining-task counters
+
+## 2. Main Features
 
 ### Task Management
-- **Create tasks** - Add new tasks with title and priority (Low/Medium/High)
-- **View tasks** - Display all tasks with priority visualization and completion status
-- **Complete/Reopen tasks** - Toggle completion status via checkbox
-- **Delete tasks** - Remove tasks permanently
-- **Task filtering** - View All/Active/Completed tasks
-- **Remaining counter** - See how many active tasks remain
-- **Empty state** - Friendly message when no tasks exist
+
+- **Create Tasks:** Add new tasks with a title and priority.
+- **View Tasks:** Retrieve and display all available tasks.
+- **Complete Tasks:** Mark tasks as completed or incomplete using checkboxes.
+- **Delete Tasks:** Remove tasks from the task list.
+- **Task Filtering:** Filter tasks by All, Active, and Completed.
+- **Remaining Tasks Counter:** Display the number of incomplete tasks.
+- **Priority Management:** Assign Low, Medium, or High priority to tasks.
+- **Empty State:** Display a helpful message when no tasks are available.
 
 ### API Features
-- GET /api/tasks - Retrieve all tasks (with `?status=active|completed` filter)
-- GET /api/tasks/:id - Retrieve a single task by ID
-- POST /api/tasks - Create a new task
-- PATCH /api/tasks/:id - Partially update a task
-- DELETE /api/tasks/:id - Delete a task
-- Invalid status values return 400 errors
-- Nonexistent task returns 404 errors
-- Validation errors return 400 with descriptive messages
 
-## Technology Stack
+- RESTful API endpoints for task management.
+- Support for retrieving all tasks and individual tasks.
+- Support for creating, updating, and deleting tasks.
+- Input validation with descriptive error messages.
+- Proper HTTP status codes.
+- Handling of invalid requests and nonexistent task IDs.
+
+## 3. Technology Stack
 
 ### Frontend
-- **React.js** - 19.x
-- **Vite** - 8.4.0 (dev server & HMR)
-- **React Router** - N/A (single-page application)
-- **Fetch API** - For backend communication
-- **Plain CSS** - With CSS custom properties (design tokens)
+
+| Technology | Purpose |
+|---|---|
+| React.js 19 | User interface development |
+| Vite | Development server and build tool |
+| JavaScript | Application logic |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive design |
+| Fetch API | Backend API communication |
 
 ### Backend
-- **Node.js** - Runtime
-- **Express.js** - Web framework
-- **CORS** - Cross-origin resource sharing
-- **In-memory storage** - Task array (data lost on restart)
+
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | REST API development |
+| CORS | Cross-origin resource sharing |
+| JavaScript | Backend application logic |
+| In-memory storage | Temporary task data storage |
 
 ### Development Tools
-- **Oxlint** - Linting
-- **Vite Dev Server** - Fast HMR development
 
-## Project Structure
+- npm
+- Git and GitHub
+- VS Code
+- Oxlint
 
-```
-task-tracker/
-├── server/
-│   ├── server.js              # Entry point
-│   ├── src/
-│   │   ├── app.js             # Express app configuration
-│   │   ├── controllers/
-│   │   │   └── taskController.js   # Task business logic
-│   │   ├── routes/
-│   │   │   └── taskRoutes.js       # REST API routes
-│   │   └── data/
-│   │       └── tasks.js            # In-memory task storage
-│   ├── package.json           # Server dependencies
-│   └── package-lock.json
+## 4. Project Structure
+
+```text
+task-tracker-app/
 │
 ├── client/
 │   ├── src/
-│   │   ├── App.jsx            # Main app component
-│   │   ├── main.jsx           # React entry point
-│   │   ├── index.css          # Design tokens + component styles
-│   │   └── components/
-│   │       ├── TaskForm.jsx           # Add task form
-│   │       ├── TaskList.jsx           # Task list display
-│   │       ├── TaskItem.jsx           # Individual task display
-│   │       └── TaskFilter.jsx         # Filter buttons (All/Active/Completed)
-│   │   └── services/
-│   │       └── taskService.js         # API communication layer
-│   ├── package.json           # Client dependencies
-│   ├── vite.config.js         # Vite config
-│   └── .oxlintrc.json         # Oxlint configuration
+│   │   ├── components/
+│   │   │   ├── TaskForm.jsx
+│   │   │   ├── TaskList.jsx
+│   │   │   ├── TaskItem.jsx
+│   │   │   └── TaskFilter.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   └── taskService.js
+│   │   │
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── public/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   └── .oxlintrc.json
 │
-├── .gitignore               # Git ignore rules
-├── README.md                # This file
-└── package.json             # Root package.json (if needed)
+├── server/
+│   ├── src/
+│   │   ├── controllers/
+│   │   │   └── taskController.js
+│   │   │
+│   │   ├── routes/
+│   │   │   └── taskRoutes.js
+│   │   │
+│   │   ├── data/
+│   │   │   └── tasks.js
+│   │   │
+│   │   └── app.js
+│   │
+│   ├── server.js
+│   ├── package.json
+│   └── package-lock.json
+│
+├── test-api.mjs
+├── DELIVERY_REPORT.md
+├── README.md
+└── .gitignore
 ```
 
-## Prerequisites
+## 5. Prerequisites
+
+Before running the application, make sure you have installed:
 
 - Node.js (v18 or higher recommended)
 - npm (v9 or higher recommended)
+- Git
 
-## Installation
+You can check your installed versions:
 
-### 1. Install backend dependencies
+```bash
+node -v
+npm -v
+git --version
+```
 
-```powershell
-cd E:\Projects\task-tracker\server
+## 6. Installation and Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/htet-nandar-linn/task-tracker-app.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd task-tracker-app
+```
+
+### Step 1: Install Backend Dependencies
+
+```bash
+cd server
 npm install
 ```
 
-### 2. Install frontend dependencies
+### Step 2: Install Frontend Dependencies
 
-```powershell
-cd E:\Projects\task-tracker\client
+Open another terminal and navigate to the client directory:
+
+```bash
+cd client
 npm install
 ```
 
-## Configuration
+## 7. Configuration
 
-### Environment Variables
+The backend uses in-memory storage by default.
 
-Create a `.env` file in the server directory if needed:
+If environment configuration is required, create a `.env` file inside the `server` directory:
 
-```
+```env
 PORT=3001
 ```
 
-The backend uses in-memory storage by default. For JSON file persistence, modify `server/src/data/tasks.js`.
+The application uses temporary in-memory task storage. Task data is reset when the backend server restarts.
 
-## API Endpoint Documentation
+## 8. Running the Application
 
-### GET /api/tasks
+Both the backend and frontend must run simultaneously in separate terminals.
 
-Retrieve all tasks. Optional query parameter:
+### Start the Backend Server
 
-- `?status=active` — Return incomplete tasks
-- `?status=completed` — Return completed tasks
+Open the first terminal:
 
-If no status is provided, return all tasks.
+```bash
+cd server
+npm start
+```
 
-**Response:**
-- Status 200: JSON array of task objects
-- Status 400: Invalid status value
+For development mode, if configured:
 
-**Example:**
+```bash
+npm run dev
+```
+
+Backend API:
+
+```text
+http://localhost:3001
+```
+
+### Start the Frontend Application
+
+Open a second terminal:
+
+```bash
+cd client
+npm run dev
+```
+
+Frontend application:
+
+```text
+http://localhost:5173
+```
+
+Open the frontend URL in your browser to use the Task Tracker application.
+
+**Note:** The commands and ports should match the actual scripts and configuration in your `server/package.json`, `client/package.json`, and backend source files.
+
+## 9. API Endpoint Documentation
+
+Base URL:
+
+```text
+http://localhost:3001/api/tasks
+```
+
+The application provides the following REST API endpoints.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Retrieve all tasks |
+| GET | `/api/tasks?status=active` | Retrieve active tasks |
+| GET | `/api/tasks?status=completed` | Retrieve completed tasks |
+| GET | `/api/tasks/:id` | Retrieve a task by ID |
+| POST | `/api/tasks` | Create a new task |
+| PATCH | `/api/tasks/:id` | Update an existing task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+### 9.1 GET /api/tasks
+
+Retrieve all tasks.
+
+Optional query parameters:
+
+- `status=active` - Retrieve incomplete tasks.
+- `status=completed` - Retrieve completed tasks.
+
+Example:
 
 ```http
 GET /api/tasks?status=active
 ```
 
+**Response: 200 OK**
+
 ```json
 [
   {
     "id": "task-1",
-    "title": "Buy milk",
+    "title": "Learn React",
     "completed": false,
     "priority": "medium",
     "createdAt": "2026-12-07T10:00:00.000Z"
@@ -158,245 +269,227 @@ GET /api/tasks?status=active
 ]
 ```
 
-### GET /api/tasks/:id
+An invalid status value returns `400 Bad Request`.
 
-Retrieve one task by ID.
+### 9.2 GET /api/tasks/:id
 
-**Response:**
-- Status 200: JSON task object
-- Status 404: `{"message": "Task not found"}`
+Retrieve an individual task by its ID.
 
-**Example:**
+Example:
 
 ```http
 GET /api/tasks/task-1
 ```
 
-### POST /api/tasks
-
-Create a new task.
-
-**Request body:**
-
-```json
-{
-  "title": "Learn React",
-  "priority": "high"
-}
-```
-
-**Validation rules:**
-- `title` is required, must be a string, cannot be empty or whitespace-only
-- `title` must not exceed 100 characters
-- `priority` must be `low`, `medium`, or `high`; defaults to `medium` if omitted
-
-**Response:**
-- Status 201: Created task object
-- Status 400: Validation error with message
-
-**Example:**
-
-```http
-POST /api/tasks
-Content-Type: application/json
-
-{"title": "Learn React", "priority": "high"}
-```
+**Response: 200 OK**
 
 ```json
 {
   "id": "task-1",
   "title": "Learn React",
   "completed": false,
-  "priority": "high",
-  "createdAt": "2026-12-07T14:30:00.000Z"
+  "priority": "medium",
+  "createdAt": "2026-12-07T10:00:00.000Z"
 }
 ```
 
-### PATCH /api/tasks/:id
+If the task does not exist, the API returns `404 Not Found`.
 
-Update an existing task (partial update supported).
+### 9.3 POST /api/tasks
 
-**Request body:** Any combination of `title`, `completed`, `priority`
+Create a new task.
 
-**Validation rules:**
-- `title` must be a non-empty string of at most 100 characters (if provided)
-- `completed` must be a boolean (if provided)
-- `priority` must be `low`, `medium`, or `high` (if provided)
-- Empty update requests are rejected
+**Request Body:**
 
-**Response:**
-- Status 200: Updated task object
-- Status 404: Task not found
-- Status 400: Validation error
-
-**Example:**
-
-```http
-PATCH /api/tasks/task-1
-Content-Type: application/json
-
-{"completed": true}
+```json
+{
+  "title": "Complete React assignment",
+  "priority": "high"
+}
 ```
+
+Validation rules:
+
+- Title is required.
+- Title must be a non-empty string.
+- Title must not exceed 100 characters.
+- Priority must be `low`, `medium`, or `high`.
+- Default priority is `medium` when omitted.
+
+**Response: 201 Created**
 
 ```json
 {
   "id": "task-1",
-  "title": "Learn React",
-  "completed": true,
+  "title": "Complete React assignment",
+  "completed": false,
   "priority": "high",
-  "createdAt": "2026-12-07T14:30:00.000Z"
+  "createdAt": "2026-12-07T10:00:00.000Z"
 }
 ```
 
-### DELETE /api/tasks/:id
+Invalid input returns `400 Bad Request`.
 
-Delete a task by ID.
+### 9.4 PATCH /api/tasks/:id
 
-**Response:**
-- Status 204: No Content (successful deletion)
-- Status 404: Task not found
+Update an existing task.
 
-**Example:**
+The API supports partial updates of:
+
+- `title`
+- `completed`
+- `priority`
+
+**Request Body:**
+
+```json
+{
+  "completed": true
+}
+```
+
+**Response: 200 OK**
+
+```json
+{
+  "id": "task-1",
+  "title": "Complete React assignment",
+  "completed": true,
+  "priority": "high",
+  "createdAt": "2026-12-07T10:00:00.000Z"
+}
+```
+
+The API returns:
+
+- `200 OK` when the task is successfully updated.
+- `400 Bad Request` when the input is invalid.
+- `404 Not Found` when the task does not exist.
+
+### 9.5 DELETE /api/tasks/:id
+
+Delete an existing task by ID.
+
+Example:
 
 ```http
 DELETE /api/tasks/task-1
 ```
 
-**Response:** No response body for 204.
+**Response: 204 No Content**
 
-## Validation Rules
+The API returns an empty response body when deletion is successful.
 
-| Field | Rule | Error Status |
-|-------|------|-------------|
-| `title` | Required, string, non-empty, max 100 chars | 400 |
-| `priority` | Must be `low`, `medium`, or `high` | 400 |
-| `status` (query) | Must be `active`, `completed`, or omitted | 400 |
+If the task does not exist, it returns `404 Not Found`.
 
-## API Error Format
+## 10. Input Validation and Error Handling
 
-All error responses follow a consistent JSON format:
+The backend validates incoming requests to ensure that task data follows the required format.
 
-```json
-{
-  "message": "Error description"
-}
-```
+| Field | Validation Rule |
+|---|---|
+| title | Required, non-empty string, maximum 100 characters |
+| priority | Must be low, medium, or high |
+| completed | Must be a boolean when provided |
+| status | Must be active or completed when provided |
 
-## Example API Request and Response
+### HTTP Status Codes
 
-### Create a new task
+| Status Code | Description |
+|---|---|
+| 200 | Request completed successfully |
+| 201 | Resource created successfully |
+| 204 | Resource deleted successfully |
+| 400 | Invalid request or validation error |
+| 404 | Requested task not found |
 
-**Request:**
+### Error Response Format
 
-```http
-POST /api/tasks
-Content-Type: application/json
+API errors use a JSON response with a descriptive message.
 
-{"title": "Buy groceries", "priority": "low"}
-```
-
-**Response (201):**
+Example:
 
 ```json
 {
-  "id": "task-5",
-  "title": "Buy groceries",
-  "completed": false,
-  "priority": "low",
-  "createdAt": "2026-12-07T15:00:00.000Z"
+  "message": "Task not found"
 }
 ```
 
-### Update task completion
+## 11. Assumptions and Trade-offs
 
-**Request:**
+The following decisions were made to keep the application simple and aligned with the coding test requirements.
 
-```http
-PATCH /api/tasks/task-5
-Content-Type: application/json
+### In-Memory Storage
 
-{"completed": true}
-```
+Tasks are stored in a JavaScript array in the backend.
 
-**Response (200):**
+- No database is required.
+- Data is available while the backend is running.
+- All task data is lost when the backend restarts.
 
-```json
-{
-  "id": "task-5",
-  "title": "Buy groceries",
-  "completed": true,
-  "priority": "low",
-  "createdAt": "2026-12-07T15:00:00.000Z"
-}
-```
+This approach follows the assignment requirement, which permits in-memory or JSON file storage.
 
-### Delete a task
+### Single-User Application
 
-**Request:**
+Authentication and authorization are not implemented.
 
-```http
-DELETE /api/tasks/task-5
-```
+All users access the same task collection.
 
-**Response (204):** No content
+### No Persistent Storage
 
-## Assumptions and Trade-offs
+The application does not currently use a database. Persistent storage could be introduced in a future version.
 
-- **In-memory storage:** Tasks are stored in a JavaScript array in RAM. Data is lost when the backend restarts. This keeps the application simple for development and testing without requiring a database. For production, replace with a database (MongoDB, PostgreSQL, etc.).
-- **Single user:** No authentication or authorization is implemented. All users share the same task data.
-- **No persistence across restarts:** Closing and reopening the backend will lose all tasks.
-- **Concurrent modifications:** Not handled — if two requests modify the same task simultaneously, the last one wins.
+### Concurrent Modifications
 
-## Known Limitations
+The application does not implement advanced concurrency control for simultaneous task modifications.
 
-- In-memory storage loses data on backend restart
-- No user authentication or authorization
-- No task editing (title/priority updates only via PATCH)
-- No task categories or tags
-- No due dates or due date filtering
-- No search functionality
-- No backend testing suite beyond manual verification
+## 12. Known Limitations
 
-## What Could Be Improved With More Development Time
+- Task data is not persistent after backend restart.
+- No user authentication or authorization.
+- No dedicated task editing interface.
+- No task categories or tags.
+- No due dates or due-date filtering.
+- No task search functionality.
+- No automated backend testing suite.
 
-- **Database persistence:** Replace in-memory storage with MongoDB, PostgreSQL, or MySQL for data durability
-- **User accounts:** Add authentication (JWT, sessions) so each user has their own task space
-- **Task editing:** Add a dedicated edit task page with form pre-population
-- **Due dates:** Add due date fields and filtering by due date
-- **Task export/import:** Allow backing up and restoring tasks
-- **Dark mode:** Enhanced dark mode support beyond the CSS media query
-- **Unit tests:** Jest/Vitest test suite for backend APIs and frontend components
-- **Docker containerization:** Package the backend and frontend into Docker containers
-- **API documentation:** Generate OpenAPI/Swagger documentation from code annotations
-- **Performance:** Pagination for large numbers of tasks
-- **Accessibility:** Full ARIA compliance and keyboard navigation testing
+## 13. Future Improvements
 
-## Commands Summary (Windows PowerShell)
+With more development time, the application could be enhanced with the following features:
 
-```powershell
-# Start the backend server
-cd E:\Projects\task-tracker\server
-npm start        # Production mode
-npm run dev      # Development mode with nodemon
+1. **Database Integration:** Introduce PostgreSQL, MySQL, or MongoDB for persistent task storage.
+2. **User Authentication:** Implement JWT-based authentication and user-specific task management.
+3. **Task Editing:** Add an interface for editing existing task titles and priorities.
+4. **Due Dates:** Support task deadlines and due-date filtering.
+5. **Search Functionality:** Allow users to search tasks by title.
+6. **Unit and Integration Testing:** Add automated tests for API endpoints and React components.
+7. **Docker Integration:** Containerize the frontend and backend for easier deployment.
+8. **API Documentation:** Add Swagger/OpenAPI documentation.
+9. **Pagination:** Support efficient task retrieval when the task collection grows.
+10. **Accessibility:** Improve keyboard navigation, semantic HTML, and accessibility support.
 
-# Start the frontend development server
-cd E:\Projects\task-tracker\client
-npm dev          # Vite dev server (http://localhost:5173)
+## 14. Git and Version Control
 
-# Full development (both servers need to be running separately)
-```
+The project is maintained using Git and hosted on GitHub.
 
-## Git Commit History
+**Repository:**  
+https://github.com/htet-nandar-linn/task-tracker-app
 
-Suggested commit history:
+Git was used to track project development and manage source code changes.
 
-1. `chore: initialize full-stack project structure`
-2. `feat: configure Express server`
-3. `feat: implement task CRUD API`
-4. `feat: add task validation and error handling`
-5. `feat: build React task management interface`
-6. `feat: implement task filters and counter`
-7. `style: improve responsive task tracker UI`
-8. `test: verify API and frontend functionality`
-9. `docs: add project README`
+The repository includes the application source code, documentation, and project configuration files.
+
+## 15. Author
+
+**Htet Nandar Linn**
+
+Full-Stack Developer
+
+- GitHub: https://github.com/htet-nandar-linn
+- Portfolio: https://htet-nandar-linn.github.io/my-portfolio/
+
+---
+
+**Project:** Junior Developer Code Test — React & Node.js
+
+**Application:** Full-Stack Task Tracker
